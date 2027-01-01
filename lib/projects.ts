@@ -22,7 +22,7 @@ export const projects: ProjectEntry[] = [
   {
     title: "Property Hunt",
     description:
-      "A map-centered property search tool for Singapore — combining heatmaps, amenity data, transit info, and radar charts to systematically evaluate rental and purchase candidates.",
+      "A map-centered property search tool for Singapore — combining heatmaps, amenity data, transit info, and adjustable priorities to systematically evaluate rental and purchase candidates.",
     blogSlug: "property-hunt",
     thumbnail: {
       src: "/blog/property-hunt/thumbnail.gif",
