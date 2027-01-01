@@ -46,8 +46,11 @@ export default function AboutPage() {
       <section className="space-y-5 border-t border-rule pt-10">
         <h2 className="font-serif text-2xl">Bio</h2>
         <p className="max-w-[65ch] text-muted">
-          I currently work as a Site Reliability Engineer on Citadel&rsquo;s
-          Enterprise Data team, where we serve reference data to the firm —
+          I currently work as a Quantitative Technologist at Qube Research &amp; Technologies.
+        </p>
+        <p className="max-w-[65ch] text-muted">
+          Until October 2026, I was a Site Reliability Engineer on Citadel&rsquo;s
+          Enterprise Data team, where we served reference data to the firm —
           serving metadata on all tradeable instruments in a performant and auditable manner,
           and underpinning the trading activities of the largest market-maker in the world.
         </p>
