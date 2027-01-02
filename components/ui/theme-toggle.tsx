@@ -113,7 +113,7 @@ export function ThemeToggle() {
       </span>
       <span
         className={`relative z-10 inline-flex h-5 w-5 items-center justify-center rounded-full bg-background text-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out ${
-          isDark ? "translate-x-6" : "translate-x-0"
+          isDark ? "translate-x-7.5" : "translate-x-0"
         }`}
       >
         <span suppressHydrationWarning>{isDark ? "\u263e" : "\u2600"}</span>
