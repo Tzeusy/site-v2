@@ -20,6 +20,20 @@ export type ProjectEntry = {
 
 export const projects: ProjectEntry[] = [
   {
+    title: "Stadium Viz",
+    description:
+      "An in-browser 3D visualizer for Singaporean concert venues — pick a seat to see the stage from it and hear a simulation of how music would sound there.",
+    blogSlug: "stadium-visualization",
+    thumbnail: {
+      src: "/blog/stadium-visualization/thumbnail.webp",
+      alt: "Stadium Viz rendering of the Esplanade Concert Hall with a seated audience",
+    },
+    links: [
+      { label: "Live App", href: "https://tze.how/stadium-viz/" },
+      { label: "GitHub", href: "https://github.com/Tzeusy/stadium-viz" },
+    ],
+  },
+  {
     title: "Property Hunt",
     description:
       "A map-centered property search tool for Singapore — combining heatmaps, amenity data, transit info, and adjustable priorities to systematically evaluate rental and purchase candidates.",

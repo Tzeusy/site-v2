@@ -9,6 +9,12 @@ import { MermaidDiagram } from "@/components/mdx/mermaid-diagram";
 import { ExcalidrawDiagram } from "@/components/mdx/excalidraw-diagram";
 import { ResizableFigure } from "@/components/mdx/resizable-figure";
 import { Video } from "@/components/mdx/video";
+import {
+  LeftLane,
+  RightLane,
+  Timeline,
+  TimelineBeat,
+} from "@/components/mdx/timeline";
 
 const DEFAULT_MDX_IMAGE_WIDTH = 1200;
 const DEFAULT_MDX_IMAGE_HEIGHT = 630;
@@ -134,4 +140,8 @@ export const mdxComponents: MDXComponents = {
   MermaidDiagram,
   ExcalidrawDiagram,
   Video,
+  Timeline,
+  TimelineBeat,
+  LeftLane,
+  RightLane,
 };

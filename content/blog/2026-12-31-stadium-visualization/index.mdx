@@ -1,0 +1,273 @@
+---
+title: "Stadium Visualization"
+date: 2026-12-31
+summary: "Previewing the view and the sound from any seat in a concert hall, and a timeline of the evening it took to build"
+category: tinkering
+tags: ["tinkering", "3d-design", "audio", "singapore", "software", "ai", "agents"]
+---
+
+<Callout type="info">
+**Try it!** [tze.how/stadium-viz](https://tze.how/stadium-viz/) lets you pick a seat in one of several Singaporean venues, see the stage from it, and simulate how music would sound there.
+- **Why I built it:** this was mostly an experiment. I wanted to find out what the model was capable of, and how much hand-holding it would need to get to something useful.
+- **Where it's useful:** whenever I book a seat at a stadium or concert hall, I have trouble picturing what it'll actually be like to sit there, which seems to me like a pretty important factor to consider when weighing between different seat locations' price categories.
+</Callout>
+
+![The Esplanade Concert Hall, with the sound paths to Stalls Row P Seat 27 drawn in](sound-rays.webp)
+
+## Introduction
+
+Singapore hosts a fair number of orchestras and musicals across numerous venues, and I go for these (with my partner and friends) maybe twice or thrice a year. Whenever I do try to book a seat, however, the typical stadium seatmaps typically only show *not to-scale* layouts the theatre, leaving much to be desired. How much am I actually getting by forking over \$168 instead of \$130?
+
+![Esplanade Concert Hall Layout for an upcoming Frieren Film Concert](esplanade-concert-hall-sistic.png?size=60)
+
+I'm just a plebeian music-enjoyer with no formal education in the subject, so I don't have a very good way to visualize and understand the qualitative value of each seat and its location. A quick way is to ask an LLM, but it's still a very text-based experience; how can I understand what fancy terms like `reverb` mean without actually experiencing it? Also important for our concert-going experience, especially for musicals: the *view* of the stage! We've been to musicals where the performers themselves are barely bigger than a fingernail in our view, which really diminishes the experience. How can we find these out *before* we buy tickets?
+
+2026 has been a pretty momentous year for AI; and the latest cycle of models (Gemini 4 Neon, GPT 6.3 Astra, Opus 5.5/5.6) are almost at the point where they can "one-shot" fantastic Three.js based projects (Example: [AAA game from t3.gg](https://www.youtube.com/watch?v=yvVo3eq0UKE&t=1237s)) for games; to the point where even non-programmers can build coherent experiences using purely AI and a truckload of tokens. I hence set out to build this visualizing experience, using exclusively Gemini 4 Neon (XHigh effort), as a way for me to internalize understand its capabilities.
+
+## Functional requirements
+
+- Render stadiums in 3D based off of researchable assets (seat maps, etc.)
+- A user must be able to understand what the view of the stage is from a given seat
+- A user must be able to *hear* how music sounds from this particular seat
+- Use a range of open-source musical tracks as a our defaults, but allow users to upload their own tracks
+- Completely static site (hosted on GitHub Pages); no concerns over data
+
+## What It Does
+
+Very impressively - taking barely 20 minutes of handholding on my part and my very layman-esque perspective, Gemini 4 Neon came up with a usable product over the course of a few hours! I leveraged a bunch of my [personal skills](https://github.com/tzeusy-org/ai-bootstrap/tree/main/skills/personal) a bunch so admittedly this isn't a natively 100% Gemini 4 Neon product. See it [here](https://tze.how/stadium-viz/)!
+
+### The View From a Seat
+
+![Stalls Row P Seat 27. The app calls this one "Unobstructed"](seat-view.webp)
+
+Click a seat on the map or in the hall and the camera moves to eye height there. The seats can be filled with an audience, because an empty hall flatters every view.
+
+### The Sound From a Seat
+
+The app traces sound paths from the stage to your seat, bouncing them off the walls, ceiling and balconies. From those it builds an *impulse response*: what you would hear at that seat if someone clapped once on stage. Applying that to a recording makes the recording sound as if it were played in the hall.
+
+The National Stadium shows this best, because its roof opens. RT60 is the time a sound takes to fade by 60 decibels. From the same seat, the simulation puts it at 2.39 seconds with the roof closed and 1.15 seconds with it open.
+
+![Roof closed: RT60 of 2.39 s](closed-roof.webp)
+
+![Roof open: RT60 of 1.15 s](open-roof.webp)
+
+## How It Was Built
+
+My side is on the left, quoted as I typed it. The agents' side is on the right. Times are in Singapore time.
+
+<Timeline left="Me" right="The agents">
+
+### Setting the Bar
+
+<TimelineBeat time="17:20">
+<LeftLane label="Me">
+
+> Goal: Render 3d maps of known stadiums around the world, with live seat maps, so i can say 'what is the view of the stage from here like?' or 'how does \{music, i upload\} sound sitting from here?'
+
+> Let's start with Singapore's stadiums: Esplanade Concert Hall
+
+</LeftLane>
+<RightLane label="The agents">
+
+Created the repository, then asked four questions before writing any code: browser or native, where ticket data comes from, how good it should look, and how I'd interact with it.
+
+</RightLane>
+</TimelineBeat>
+
+<TimelineBeat time="17:23">
+<LeftLane label="Me">
+
+> it should run in my browser. Yeah, don't forget stuff like, ambient occlusion and motion blur and all those types of things. So this actually looks like an AAA game.
+
+</LeftLane>
+<RightLane label="The agents">
+
+Came back with a plan: Three.js on WebGPU for the graphics, Web Audio for the sound, and each venue described purely as data.
+
+</RightLane>
+</TimelineBeat>
+
+*This "AAA" prompt was given tongue-in-cheek as a direct quote from how some vibecoders are literally just asking for AAA-game quality and getting it. Nevertheless it helped with getting the core vision of my desired visualization across to the model*
+
+### Foundations
+
+<TimelineBeat time="18:04" gap="38 minutes away">
+<LeftLane label="Me">
+
+> go. Follow [/th-projects](https://github.com/tzeusy-org/ai-bootstrap/tree/main/skills/personal/th-projects) agentic-ci principles in managing this projec
+
+</LeftLane>
+<RightLane label="The agents">
+
+Built the 1,825-seat Esplanade model, then handed it to a reviewer with no memory of writing it. The reviewer found four defects, and approved the fixes two minutes after sending them back.
+
+</RightLane>
+</TimelineBeat>
+
+<TimelineBeat time="18:34" gap="18 minutes away">
+<LeftLane label="Me">
+
+> remember, don't hardcode anything to do with the esplanade concert hall, make it as theatre-agnostic as possible.
+
+</LeftLane>
+<RightLane label="The agents">
+
+Built the checks that every commit has to pass. The first push then failed: the GitHub repository used SHA-256 hashes and the local one used SHA-1. They recreated the local repository to match and moved on. This comes back later.
+
+</RightLane>
+</TimelineBeat>
+
+<TimelineBeat time="18:56">
+<LeftLane label="Me">
+
+> Also have a few open-source-domain music tracks available; ideally with their instrumental sound sources positioned at appropriate points at the stage so we have real spatial simulation
+
+</LeftLane>
+<RightLane label="The agents">
+
+Wrote the acoustic simulation and the audio player, then added four public domain pieces with each instrument placed on the stage. The reviewer found 11 problems in the first round and three more in the second.
+
+</RightLane>
+</TimelineBeat>
+
+### An Hour of Parallel Work
+
+<TimelineBeat time="19:04">
+<LeftLane label="Me">
+
+> /goal [/th-projects](https://github.com/tzeusy-org/ai-bootstrap/tree/main/skills/personal/th-projects) your way throughout delivery here, work in parallel workstreams leveraging subagents wherever possible and logical
+
+> Have added a blender mcp
+
+After this I said nothing for over an hour.
+
+</LeftLane>
+<RightLane label="The agents">
+
+Ran up to four jobs at once. At the peak, one subagent was building the two stadiums, another was writing the search parser and a third was reviewing the acoustics, while the coordinator modelled a seat, a grand piano and a speaker array in Blender. The three models took 2 minutes 11 seconds.
+
+</RightLane>
+</TimelineBeat>
+
+<TimelineBeat time="19:14">
+<LeftLane label="Me">
+
+*Nothing from me.*
+
+</LeftLane>
+<RightLane label="The agents">
+
+Wrote the 3D engine, then the interface, with a separate reviewer on each. The reviewers found 10 problems in the engine and 12 in the interface.
+
+</RightLane>
+</TimelineBeat>
+
+<TimelineBeat time="19:51">
+<LeftLane label="Me">
+
+*Still nothing.*
+
+</LeftLane>
+<RightLane label="The agents">
+
+All 59 tests were passing. Then the coordinator took screenshots on a real GPU, and every chair in the Indoor Stadium was black.
+
+Textures drawn on a 2D canvas were coming back empty in that browser setup. Generating them on the CPU fixed it.
+
+</RightLane>
+</TimelineBeat>
+
+![19:51, with every test passing](black-seats.webp)
+
+![20:06, after the fix](fixed-seats.webp)
+
+### Playing With It
+
+<TimelineBeat time="20:23" gap="16 minutes away">
+<LeftLane label="Me">
+
+> can you run this locally on 0.0.0.0?
+
+I spent a while clicking around and sent back a list:
+
+> took my chrome like 5 seconds to load?
+
+> Can you populate people into the seats so we can see the 'view' is like (how obstructed it is)?
+
+> the Sound Rays is an interesting idea but lines are a little tough to visualize.
+
+> What about full orchestral pieces?
+
+</LeftLane>
+<RightLane label="The agents">
+
+Added an audience, thicker sound rays, and full recordings of the finale of Dvořák's *New World* symphony and Holst's *Mars*. Also fixed an upload button that overlapped the progress bar.
+
+</RightLane>
+</TimelineBeat>
+
+![Before: an empty hall, with hairline sound rays](empty-hall.webp)
+
+<TimelineBeat time="21:02">
+<LeftLane label="Me">
+
+Searching for `p27` had given me an error, since several tiers can have a P27.
+
+> If the concern is multiple matches, Ctrl + K into P27 should highlight all possible P27 seats no?
+
+</LeftLane>
+<RightLane label="The agents">
+
+Made the search highlight every match on both the map and the hall.
+
+Meanwhile a reviewer found 12 more problems. One was a special case for a row in the Esplanade, which I had asked them not to hardcode.
+
+</RightLane>
+</TimelineBeat>
+
+![Searching for b10 lights up all 11 of them](b10-matches.webp)
+
+<TimelineBeat time="21:23">
+<LeftLane label="Me">
+
+*Nothing from me.*
+
+</LeftLane>
+<RightLane label="The agents">
+
+Checked the screenshots again. From a seat, the new sound rays ended right at the camera and filled the view with green polygons, so they now stop 2.4 metres short.
+
+Loading was still slow too. Two rounds of shader compilation were freezing the page, and removing one cut a cold load from 4.7 seconds to 2.
+
+</RightLane>
+</TimelineBeat>
+
+### Going Live
+
+<TimelineBeat time="23:14" gap="An hour and a half away">
+<LeftLane label="Me">
+
+> are all your changes committed and pushed? what do i need to do for github pages?
+
+I made the repository public and turned on GitHub Pages.
+
+</LeftLane>
+<RightLane label="The agents">
+
+The deployment had been failing because of the SHA-256 repository from 18:55: GitHub's checkout step assumed SHA-1. One setting fixed it, and the site was live at 23:23.
+
+</RightLane>
+</TimelineBeat>
+
+</Timeline>
+
+We cut off here roughly five hours in with the latest [commit](https://github.com/Tzeusy/stadium-viz/commit/59d3dca67a0453b88a7826d2e597083c34793140b3732e5dcbf1b2a118f52aef) at 11:20pm with already a usable product (usable to me, at least!) I went on to book my Frieren seats with much better confidence at what I was getting :D! I've snapshotted the site as of this commit at /stadium-viz/snapshot for future reference.
+
+Over the next few days I went on to add a few more features like additional stadiums, better instrument placement, etc.; but by this point I was more or less already fairly satisfied with what I had.
+
+## Overall Thoughts
+
+I was really impressed by the end result of Gemini 4 Neon here. Without me having to manually provide any assets whatsoever (seat maps, open source music, etc.), it was able to fetch all publicly available artifacts necessary to render a useful simulation of the actual environment, and place them all for proper geospatial simulation of the ensuing audio projections, all in a Three.js project. Up till the snapshot, I'd spent slightly less than *5%* of a week's 20x Google AI Ultra quota on this; at subscription prices this boils down to roughly *$3.62*.
+
+On the cards: Shipping the same challenges to 5.6 Opus and 6.3 Astra, and seeing how they perform!

@@ -11,8 +11,32 @@
       <link>https://tze.how</link>
     </image>
     <language>en-us</language>
-    <lastBuildDate>Wed, 08 Apr 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
     <generator>site-v2 feed generator</generator>
+    <item>
+      <title>Stadium Visualization</title>
+      <link>https://tze.how/blog/stadium-visualization</link>
+      <guid isPermaLink="true">https://tze.how/blog/stadium-visualization</guid>
+      <description>Previewing the view and the sound from any seat in a concert hall, and a timeline of the evening it took to build</description>
+      <media:thumbnail url="https://tze.how/blog/stadium-visualization/thumbnail.webp" />
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agentic DevEx Part 1: LLM Tooling</title>
+      <link>https://tze.how/blog/agentic-devex-1-llm-tooling</link>
+      <guid isPermaLink="true">https://tze.how/blog/agentic-devex-1-llm-tooling</guid>
+      <description>How I keep my LLM tooling portable across assistants</description>
+      <media:thumbnail url="https://tze.how/blog/agentic-devex-1-llm-tooling/thumbnail.png" />
+      <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agentic DevEx Part 2: LLM Project Alignment Pillars For Development</title>
+      <link>https://tze.how/blog/agentic-devex-2-llm-project-alignment-pillars</link>
+      <guid isPermaLink="true">https://tze.how/blog/agentic-devex-2-llm-project-alignment-pillars</guid>
+      <description>How I shape my projects for LLM driven development - the five pillars</description>
+      <media:thumbnail url="https://tze.how/blog/agentic-devex-2-llm-project-alignment-pillars/thumbnail.png" />
+      <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>AI Economics Ruminations</title>
       <link>https://tze.how/blog/ai-economics-ruminations</link>

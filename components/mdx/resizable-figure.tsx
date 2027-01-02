@@ -11,6 +11,7 @@ type ResizableFigureProps = {
 };
 
 const DEFAULT_INITIAL_WIDTH_PCT = 100;
+const MIN_WIDTH_PCT = 50;
 
 export function ResizableFigure({
   children,
@@ -45,7 +46,7 @@ export function ResizableFigure({
     if (!parent) return;
     const deltaPx = e.clientX - startX.current;
     const deltaPct = (deltaPx / parent.clientWidth) * 200;
-    const next = Math.max(100, Math.min(200, startPct.current + deltaPct));
+    const next = Math.max(MIN_WIDTH_PCT, Math.min(200, startPct.current + deltaPct));
     setWidthPct(next);
   }, []);
 
