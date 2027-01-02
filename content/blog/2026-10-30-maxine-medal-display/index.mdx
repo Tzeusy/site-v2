@@ -1,0 +1,156 @@
+---
+title: "Maxine Medal Display"
+date: 2026-10-30
+summary: "Designing, printing and painting a stand for an Asian Games fencing medal"
+category: tinkering
+tags: ["tinkering", "3d-design", "cad", "hardware", "ai", "singapore", "draft"]
+---
+
+![The painted fencers, in front of the model they were painted from. The two black cradles at the front are for the medal](painted-duel.webp)
+
+## Introduction
+
+In September, my girlfriend's sister Maxine won [bronze in the women's individual foil](https://www.activesgcircle.gov.sg/read/asian-games-2026-older-wiser-wong-adds-individual-bronze-to-asian-games-haul) at the 2026 Asian Games in Aichi-Nagoya. It was her first ever individual medal at the Games, and she had to defeat several very-established fencers on her way there - including the defending champion!
+
+Due to work obligations I wasn't able to travel with them to support her in person, but I followed it closely live and took a (albeit small) part of the excitement as she progressively made her way up the table, facing tougher and tougher opponents.
+
+![Maxine's Tournament Bracket - initially seeded 14th, she beat the 19th, 3rd, and 6th seeds on her way to the Semi-finals](maxine-tournament-bracket.gif)
+
+To commemorate this, I wanted to make something for her medal to sit in: two fencers mid-duel, with the real medal in front of them, as a live reminder of the journey she went through; her peak achievement in her sport so far!
+
+I also had a bit of an ulterior motive; people have been having significant success with leveraging AI for 3D modelling recently and I wanted to try for myself the latest and greatest tools in the space. I'm comfortable with basic Maker tools but full-on 3D modelling of humanoids starts overlapping heavily with art, and I'm really not much of an artist, heh.
+
+## Getting to a Model
+
+My initial goals were to fashion a holster which could display her bronze medal well and simultaneously function as a keepsake for the events of the Games. This led to the idea of setting up one of the scenarios from the bouts themselves; an exchange between Maxine and one of her opponents en route to her bronze. Given that her defeating the defending champion was the most exciting upsets of the tournament, I decided to stage it around that!
+
+![Initial ideation with ChatGPT](chatgpt-ideation.png)
+
+Initial attempts were done with zero base assets, simply a description of rough dimensions (thankfully, the dimensions of the medal itself is documented [here](https://www.aichi-nagoya2026.org/medal/)) and visualizing the placement of fencers around that. I sent this to ChatGPT with the Blender MCP wired up; forgive me for the mess you're about to see:
+
+![The first attempt, with a ribbon strung between two poles](first-blockout.webp)
+
+... points for effort, I guess. Importantly though, this laid out a few points of clarity:
+
+- Relative scale of fencers and base plate to the medal itself
+- The strap was hard to cleanly integrate into the scene, taking up too much area for what it added
+- The label needs to fit much better and with more discernible text.
+
+I next took the strategy of a multi-step process. Based on *[existing photos](https://www.straitstimes.com/sport/singapores-maxine-wong-scores-first-asian-games-individual-fencing-medal)* of Maxine in action, I asked ChatGPT to first render multiple photorealistic character portraits from multiple different angles.
+
+![Maxine vs Yuka Ueno from the Straits Times article](ueno.png)
+
+![Maxine vs Yuka Ueno, 2D render](ueno-concept-art.png)
+
+While still pretty inaccurate anatomically, this was impressive-looking! And hinted to me that I was on the right track. After getting a composite rendering together nicely, it became much easier to break it down into individual elements (which I'd want to print individually).
+
+![AI-generated concept art. This is a picture, with no 3D model behind it](concept-art.webp)
+
+With these photorealistic baseline assets, I set vanilla ChatGPT Sol 6.2 with Blender to continue iteration on a proposed 3D model. The 3D version, after three passes at matching it, iterated until we got this:
+
+![The third pass in Blender](blender-third-pass.webp)
+
+More points for more effort! However, still nothing useful; my feedback at this point was:
+
+> So far, your Blender 3D models are a very far cry from the generated studies :(
+
+After giving up on the Blender MCP approach, I decided to use a dedicated 3D modelling service. To give the modelling AI as many points of reference as possible, I started by generating even more 2D assets: *character profiles* of each fencer:
+
+![Front, Rear, Left, Right Profile Study](maxine-profile-study.png)
+
+I then paid $12 for a month of [Meshy](https://www.meshy.ai/) Pro, and went ahead with building out our models in Meshy. This turned out to be fantastic!
+
+![The Meshy model we ended up using, before any edits](meshy-model.webp)
+
+Woah! The folds in the jackets, the hands and the stances were all there. 
+
+![Meshy Iterative Process](meshy-iteration.png)
+
+![Meshy Inventory](meshy.png)
+
+### Getting the Fencing Right
+
+Most of my corrections were about fencing, and the generated versions kept getting it wrong:
+
+- **Maxine and her opponent are both left-handed.** One version claimed to have fixed this and still had the foil in her right hand.
+- **The guards were too big.** They looked like they belonged on épées. A foil's guard is smaller and shallower.
+- **The flag on her mask was mirrored**, with the crescent and stars the wrong way around.
+- **Her scoring blade bent downwards.** I wanted it to bow upwards.
+- **The lamé was too short.** This is the silver conductive vest that marks the target area in foil. Its front edge came down by 2 mm.
+
+A lot of these were spotted only when my girlfriend, an ex-fencer herself (with contextual knowledge!), stared at renderings a while and pointed out anything that felt off. Many of these things were not intuitively obvious to me, as a relative outsider to the sport.
+
+(In fact, in the above image there's still something wrong! Points if you can find it...)
+
+## Holding the Medal
+
+The medal is [80 mm across and 5 mm thick](https://www.aichi-nagoya2026.org/medal/), and weighs about 222 grams. It was the one thing in the design I couldn't scale. Laying everything out relative to that, the original board ended up being 360mm wide, which is longer than a sheet of A4.
+
+This ended up forcing a minor redesign from manufacturing-related constraints; mass-market custom-cut Acrylic tends to be billed by the sizes of Acrylic sheets that vendors have available, which meant that it would be most *efficient* around sizes like A3 and A4 (with prices scaling accordingly). I hence brought the board down to 295 mm and shrank the fencers by about a fifth, to around 11 cm tall. The medal stayed the same size, so it now covered more of them.
+
+### The Cradles
+
+The supports on the Meshy model were decorative. At full size their slots were about 1 mm wide, for a 5 mm medal, so the cradles had to be designed separately.
+
+The first version had 6 mm slots that were only 3 mm deep. By our estimate, the medal could have rocked about 5 degrees each way. The next had much taller walls, 10 mm at the front and 18 mm at the back, and later the slot was narrowed to 5.4 mm.
+
+### Leaning It Back
+
+Standing upright, the medal hid part of Maxine's foil, including some of the bend that shows she has scored.
+
+![Upright: the medal covers the start of Maxine's blade](medal-upright.webp)
+
+Leaning it back by 30 degrees lowered the top edge by 8 mm, which was enough to clear the whole blade.
+
+![Leaning back 30 degrees: the blade is clear](medal-tilted.webp)
+
+To make room for the lean, the cradles moved to the front of the board.
+
+![From the side](medal-side.webp)
+
+## Making It
+
+Now that we have realistic 3D models and a feasible design, fabrication is the next challenge for us. This can often lead to re-designs (see our A4 constraint above) but fortunately we managed to avoid them by having relatively easy-to-print models.
+
+While it was relatively certain that we'd use metal wire for the fencing blades, the mechanism for 3D printing and coloring was still up in the air. Printing with multi-color resin would be the easiest out-of-the-box but would come with constraints (significantly higher cost, fixed color palette, printing mechanism forced) while printing pure white FDM/SLA would require subsequent painting (which I was... fairly unconfident in being able to achieve). Fortunately I could fob it off onto my girlfriend who loves painting for fun! Hahaha.
+
+I had also asked about having the whole thing printed in full-colour resin. The quote was US\$380 (!). Weighing this against our alternatives (see "Total cost" below), I decided to go ahead with printing SLA models and painting/assembling it myself instead.
+
+Getting components custom-crafted to exact dimensions is a mess of sourcing, especially when you have a total volume of (1) item to make. I searched a bunch on Carousell, Shopee, AliExpress, etc. before finally finding:
+
+- An acrylic shop making housing for figurine collectors
+- A [woodcrafter from Malaysia](https://woodpanelsg.com/) who sells custom-cut wooden pieces with specific dimensions (and $12 shipping)
+- A 3D printing vendor with both SLA and FDM support
+
+This was easily the most tedious phase of the project - all human interaction, no technical chops :( at least I discovered [additiveinn](https://www.additiveinn.com/3dprint) through this!
+
+![My first Arts and Crafts session in 19 years!](painting-session.png)
+
+The fencers and cradles are 3D printed, and the fencers were then painted by hand with acrylics and markers. The blades are metal wire, since a printed blade this thin would snap. Small brackets at the corners of the board are there to locate a clear acrylic cover.
+
+![Maxine's FDM model, partway through painting. The print's layer lines are visible up close](painted-maxine.webp)
+
+## The Finished Display
+
+![The finished display, with Maxine's medal in its cradles and the acrylic cover on (small amount of photo cleanup with AI)](maxine-assembly-front.png)
+
+{/* TODO(you): Did the medal fit? What did Maxine think? */}
+
+## Total cost
+
+*(PS: Maxine, don't read this if you believe in not knowing how much your gifts cost!)*
+
+All in all, we managed to achieve this with relatively little cost! At least, relative to the obscene numbers I was quoted for 'one-shot' services.
+
+- Black Melamine Board: $2.69
+  - (Experimental) With other base boards of same dimensions + $12 shipping: $24.97
+- 295mm x 120mm x 133mm Clear Acrylic Housing: $15.26
+- Plaque: $6.76
+- 3D Printed Assets: $53.54
+  - Maxine, 1x SLA, 2x FDM (for painting/exploration)
+  - Opponent, 1x SLA
+  - Medal cradles x2
+  - Corner guides x4
+- Steel wire (loads leftover): $5.47
+- Epoxy: $1.94
+- Time for 3D design, painting, assembly
