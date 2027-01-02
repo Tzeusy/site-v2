@@ -12,29 +12,29 @@ tags: ["tinkering", "3d-design", "audio", "singapore", "software", "ai", "agents
 - **Where it's useful:** whenever I book a seat at a stadium or concert hall, I have trouble picturing what it'll actually be like to sit there, which seems to me like a pretty important factor to consider when weighing between different seat locations' price categories.
 </Callout>
 
-![The Esplanade Concert Hall, with the sound paths to Stalls Row P Seat 27 drawn in](sound-rays.webp)
+![https://tze.how/stadium-viz/?venue=esplanade-concert-hall&seat=ST-H-19&preset=symphonic](seat-heatmap.webp)
 
 ## Introduction
 
-Singapore hosts a fair number of orchestras and musicals across numerous venues, and I go for these (with my partner and friends) maybe twice or thrice a year. Whenever I do try to book a seat, however, the typical stadium seatmaps typically only show *not to-scale* layouts the theatre, leaving much to be desired. How much am I actually getting by forking over \$168 instead of \$130?
+Singapore hosts a fair number of orchestras and musicals across numerous venues, and I go for these (with my partner and friends) maybe twice or thrice a year. Whenever I do try to book a seat, however, the typical stadium seatmaps only show *not to-scale* layouts of the theatre, leaving much to be desired. How much am I actually getting by forking over \$168 instead of \$130?
 
 ![Esplanade Concert Hall Layout for an upcoming Frieren Film Concert](esplanade-concert-hall-sistic.png?size=60)
 
 I'm just a plebeian music-enjoyer with no formal education in the subject, so I don't have a very good way to visualize and understand the qualitative value of each seat and its location. A quick way is to ask an LLM, but it's still a very text-based experience; how can I understand what fancy terms like `reverb` mean without actually experiencing it? Also important for our concert-going experience, especially for musicals: the *view* of the stage! We've been to musicals where the performers themselves are barely bigger than a fingernail in our view, which really diminishes the experience. How can we find these out *before* we buy tickets?
 
-2026 has been a pretty momentous year for AI; and the latest cycle of models (Gemini 4 Neon, GPT 6.3 Astra, Opus 5.5/5.6) are almost at the point where they can "one-shot" fantastic Three.js based projects (Example: [AAA game from t3.gg](https://www.youtube.com/watch?v=yvVo3eq0UKE&t=1237s)) for games; to the point where even non-programmers can build coherent experiences using purely AI and a truckload of tokens. I hence set out to build this visualizing experience, using exclusively Gemini 4 Neon (XHigh effort), as a way for me to internalize understand its capabilities.
+2026 has been a pretty momentous year for AI; and the latest cycle of models (Gemini 4 Neon, GPT 6.3 Astra, Opus 5.5/5.6) are almost at the point where they can "one-shot" fantastic Three.js based projects (Example: [AAA game from t3.gg](https://www.youtube.com/watch?v=yvVo3eq0UKE&t=1237s)) for games; to the point where even non-programmers can build coherent experiences using purely AI and a truckload of tokens. I hence set out to build this visualizing experience, using exclusively Gemini 4 Neon (XHigh effort), as a way for me to internalize and understand its capabilities.
 
 ## Functional requirements
 
 - Render stadiums in 3D based off of researchable assets (seat maps, etc.)
 - A user must be able to understand what the view of the stage is from a given seat
 - A user must be able to *hear* how music sounds from this particular seat
-- Use a range of open-source musical tracks as a our defaults, but allow users to upload their own tracks
+- Use a range of open-source musical tracks as our defaults, but allow users to upload their own tracks
 - Completely static site (hosted on GitHub Pages); no concerns over data
 
 ## What It Does
 
-Very impressively - taking barely 20 minutes of handholding on my part and my very layman-esque perspective, Gemini 4 Neon came up with a usable product over the course of a few hours! I leveraged a bunch of my [personal skills](https://github.com/tzeusy-org/ai-bootstrap/tree/main/skills/personal) a bunch so admittedly this isn't a natively 100% Gemini 4 Neon product. See it [here](https://tze.how/stadium-viz/)!
+Very impressively - taking barely 20 minutes of handholding on my part and my very layman-esque perspective, Gemini 4 Neon came up with a usable product over the course of a few hours! I leveraged a bunch of my [personal skills](https://github.com/tzeusy-org/ai-bootstrap/tree/main/skills/personal), so admittedly this isn't a natively 100% Gemini 4 Neon product. See it [here](https://tze.how/stadium-viz/)!
 
 ### The View From a Seat
 
@@ -262,7 +262,7 @@ The deployment had been failing because of the SHA-256 repository from 18:55: Gi
 
 </Timeline>
 
-We cut off here roughly five hours in with the latest [commit](https://github.com/Tzeusy/stadium-viz/commit/59d3dca67a0453b88a7826d2e597083c34793140b3732e5dcbf1b2a118f52aef) at 11:20pm with already a usable product (usable to me, at least!) I went on to book my Frieren seats with much better confidence at what I was getting :D! I've snapshotted the site as of this commit at /stadium-viz/snapshot for future reference.
+We cut off here roughly five hours in with the latest [commit](https://github.com/Tzeusy/stadium-viz/commit/59d3dca67a0453b88a7826d2e597083c34793140b3732e5dcbf1b2a118f52aef) at 11:20pm with already a usable product (usable to me, at least!) I went on to book my Frieren seats with much better confidence in what I was getting :D! I've snapshotted the site as of this commit at [/stadium-viz/snapshot](https://tze.how/stadium-viz/snapshot) for future reference.
 
 Over the next few days I went on to add a few more features like additional stadiums, better instrument placement, etc.; but by this point I was more or less already fairly satisfied with what I had.
 
